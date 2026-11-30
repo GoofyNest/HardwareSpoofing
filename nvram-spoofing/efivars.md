@@ -29,6 +29,8 @@ In my testing with EAC/Rust, leaving these variables intact consistently resulte
 1. DmiVar\*-\*
 2. MacAddrVar-\*
 3. Boot0001-Boot0006
+4. FastBootOption (Contains EUI64 & partitionGuid)
+5. PBRDevicePath (gptDiskGuid · EFI data · GUID bytes)
 
 Not clearing them will result in OfflineUniqueIDRandomSeed & OfflineUniqueIDRandomSeedCRC containing unique information across factory resets, no matter if you destroy raid, format disks, remove partitions. It will stay in NVRam.
 
@@ -38,27 +40,12 @@ Not clearing them will result in OfflineUniqueIDRandomSeed & OfflineUniqueIDRand
 
 Requirements
 
-{% embed url="https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/" %}
+* USB Storage device
+* Secure boot disabled
 
-To remove EFI vars:
+#### Use our EFI shell:
 
-* Secure boot (Temporairly disabled)
-* cmd.exe as Admin ⇒ bcdedit /set TESTSIGNING ON
-* Restart PC<br>
-
-When done:
-
-* cmd.exe as Admin ⇒ bcdedit /set TESTSIGNING OFF
-* Restart PC
-* Enable Secure boot
-
-
-
-Use our app:
-
-{% file src="../.gitbook/assets/HardwareReport (3).rar" %}
-
-Archieve password is `1`
+{% embed url="https://github.com/GoofyNest/EFI-Shell" %}
 
 ***
 
