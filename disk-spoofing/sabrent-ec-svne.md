@@ -19,7 +19,7 @@ _Have fun patching this, L bozo's_
 
 {% embed url="https://www.amazon.com/dp/B083XWBR2V" %}
 
-{% file src="../.gitbook/assets/GoofyNest ELUTENG.rar" %}
+{% file src="../.gitbook/assets/GoofyNest ELUTENG (1).rar" %}
 
 OR
 
